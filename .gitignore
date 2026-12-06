@@ -1,0 +1,18 @@
+# Credenciales locales (no subir)
+config/db.php
+
+# Respaldos y datos sensibles
+backup.sql
+*.sql
+
+# Archivos subidos por usuarios
+uploads/*
+!uploads/.htaccess
+
+# Empaquetados
+*.zip
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+*.log
