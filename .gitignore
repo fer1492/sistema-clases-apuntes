@@ -3,7 +3,7 @@ config/db.php
 
 # Respaldos y datos sensibles
 backup.sql
-*.sql
+/*.sql
 
 # Archivos subidos por usuarios
 uploads/*

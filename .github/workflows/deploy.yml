@@ -29,6 +29,7 @@ jobs:
             backup.sql
             *.sql
             *.zip
+            database/**
             uploads/*.pdf
             uploads/*.png
             uploads/*.jpg
