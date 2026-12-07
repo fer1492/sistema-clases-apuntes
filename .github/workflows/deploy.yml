@@ -1,0 +1,49 @@
+name: Deploy a InfinityFree
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ftp-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Subir por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /htdocs/
+          local-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            config/db.php
+            backup.sql
+            *.sql
+            *.zip
+            uploads/*.pdf
+            uploads/*.png
+            uploads/*.jpg
+            uploads/*.jpeg
+            uploads/*.webp
+            uploads/*.gif
+            uploads/*.doc
+            uploads/*.docx
+            uploads/*.xls
+            uploads/*.xlsx
+            uploads/*.ppt
+            uploads/*.pptx
+            uploads/*.txt
+            uploads/*.md
+            uploads/*.zip
+            uploads/*.pkt
+            uploads/*.c
+            uploads/*.cpp
