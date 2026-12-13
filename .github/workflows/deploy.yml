@@ -25,6 +25,7 @@ jobs:
             **/.git*/**
             **/.github/**
             **/node_modules/**
+            AGENTS.md
             config/db.php
             backup.sql
             *.sql
